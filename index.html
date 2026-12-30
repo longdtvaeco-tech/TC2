@@ -76,6 +76,7 @@ button{font:inherit;cursor:pointer}
 .btn.accent{background:var(--accent);border-color:var(--accent);color:#fff}
 .btn.block{width:100%}
 .btn:disabled{opacity:.45;cursor:default}
+.btn.reset{border-style:dashed;border-color:var(--warn);color:var(--warn);background:var(--card)}
 .btnrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 .seg{display:flex;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:4px;gap:4px;flex-wrap:wrap}
 .seg button{flex:1;border:0;background:transparent;color:var(--ink2);border-radius:9px;font-weight:600;padding:9px 10px;min-height:44px;white-space:nowrap}
@@ -164,7 +165,7 @@ button{font:inherit;cursor:pointer}
 .st.full{color:var(--ok)} .st.half{color:var(--warn)} .st.zero{color:var(--bad)}
 .miss{color:var(--bad);font-weight:600}
 .starflag{color:var(--accent);font-weight:800}
-.qscore{display:flex;align-items:baseline;gap:10px;margin:4px 0 10px}
+.qscore{display:flex;align-items:baseline;gap:10px;margin:4px 0 10px;flex-wrap:wrap}
 .qscore .n{font-size:30px;font-weight:800}
 .navgrid{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
 .navgrid button{width:46px;height:46px;border-radius:11px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;font-family:"IBM Plex Mono",monospace;font-size:14px}
@@ -204,6 +205,36 @@ details.more summary{cursor:pointer;font-weight:700;color:var(--primary);padding
 .qchip.tech.focus{background:var(--accent);color:#fff;border-color:var(--accent)}
 .qchip.extra{border-color:var(--ink2);color:var(--ink2)}
 .grp-jump{display:inline-block;margin:0 6px 6px 0;background:var(--card2);border:1px solid var(--line);color:var(--ink);border-radius:9px;padding:7px 12px;font-size:13.5px;font-weight:600;min-height:38px;text-align:left}
+
+/* bảng tổng số câu + lưới chọn câu */
+.overview{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:6px 16px 12px;margin:16px 0 4px}
+.ov-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:12px 0 6px;flex-wrap:wrap}
+.ov-head h2{margin:0;font-size:19px;font-weight:800}
+.ov-total{font-family:"IBM Plex Mono",monospace;font-weight:600;color:var(--primary);font-size:14.5px;white-space:nowrap}
+.ov-row{display:grid;grid-template-columns:46px minmax(0,1fr) auto 16px;align-items:center;gap:10px;width:100%;text-align:left;background:transparent;border:0;border-top:1px solid var(--line);color:var(--ink);padding:11px 6px;min-height:58px;border-radius:8px}
+.ov-row:active{background:var(--card2)}
+.ov-row.cur{background:var(--card2)}
+.ov-mod{font-family:"IBM Plex Mono",monospace;font-size:11.5px;font-weight:600;color:var(--accent);letter-spacing:.05em;line-height:1.35}
+.ov-name{display:block;font-weight:700;font-size:15.5px;line-height:1.35}
+.ov-sub{display:block;color:var(--ink2);font-size:13px;line-height:1.4;margin-top:1px}
+.ov-count{text-align:right;font-family:"IBM Plex Mono",monospace;font-weight:600;color:var(--primary);font-size:23px;line-height:1.1;white-space:nowrap}
+.ov-count small{display:block;font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:11.5px;font-weight:600;color:var(--ink2)}
+.ov-chev{color:var(--ink2);font-size:20px;text-align:right}
+.ov-foot{border-top:1px solid var(--line);padding-top:10px;margin-top:2px;color:var(--ink2);font-size:13px;line-height:1.55}
+@media (max-width:480px){.ov-row{grid-template-columns:38px minmax(0,1fr) auto 12px;gap:8px;padding:11px 2px}.ov-count{font-size:20px}}
+.qpalette{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:2px 16px 14px;margin:12px 0 0}
+.qpalette summary{cursor:pointer;font-weight:700;font-size:15.5px;padding:12px 0 4px;min-height:44px;list-style-position:outside}
+.qpalette summary .qp-meta{color:var(--ink2);font-weight:600;font-size:13.5px}
+.qp-legend{display:flex;flex-wrap:wrap;gap:6px 14px;color:var(--ink2);font-size:13px;font-weight:600;margin-top:8px}
+.qp-legend .sw{display:inline-block;width:15px;height:15px;border-radius:5px;border:1.5px solid var(--line);background:var(--card);vertical-align:-3px;margin-right:5px}
+.qp-legend .sw.cur{background:var(--primary);border-color:var(--primary)}
+.qp-legend .sw.answered{background:var(--warn-bg);border-color:var(--warn)}
+.qp-legend .sw.done{background:var(--ok-bg);border-color:var(--ok)}
+.qp-legend .sw.weak{background:var(--bad-bg);border-color:var(--bad)}
+.navgrid button.answered{background:var(--warn-bg);border-color:var(--warn);color:var(--warn)}
+.navgrid button.cur.answered,.navgrid button.cur.done,.navgrid button.cur.weak{background:var(--primary);border-color:var(--primary);color:var(--primary-ink);outline:2px solid var(--accent);outline-offset:2px}
+.navgrid-label{font-weight:700;font-size:15.5px;margin-top:18px}
+.setup-grid-note{color:var(--ink2);font-size:13.5px;margin:8px 0 0}
 </style>
 </head>
 <body>
@@ -222,6 +253,7 @@ details.more summary{cursor:pointer;font-weight:700;color:var(--primary);padding
       <h1>Thi thử TC2 — 5 module</h1>
       <p>Đủ 5 module: 1 · Trắc nghiệm Choose — 2 · Vấn đáp Procedure — 3 · Vấn đáp Technical — 4 · Ôn theo nhóm quy trình Procedure — 5 · Ôn theo nhóm quy trình Technical. Mỗi module làm và tính điểm riêng.</p>
     </div>
+    <div id="overviewHome"></div>
     <div class="mod-grid">
       <button class="mod-card" data-goto="mc-setup">
         <span class="mod-num">MODULE 1</span>
@@ -259,7 +291,8 @@ details.more summary{cursor:pointer;font-weight:700;color:var(--primary);padding
 
   <!-- MC SETUP -->
   <section class="view" id="view-mc-setup">
-    <div class="panel">
+    <div id="overviewMc"></div>
+    <div class="panel" style="margin-top:14px">
       <h2>Trắc nghiệm Choose</h2>
       <p class="sub">Câu hỏi và thứ tự đáp án được trộn mỗi lượt làm.</p>
       <div class="field-label">Số câu mỗi lượt</div>
@@ -282,6 +315,11 @@ details.more summary{cursor:pointer;font-weight:700;color:var(--primary);padding
   <section class="view" id="view-mc-run">
     <div class="prog-text" id="mcProgText"></div>
     <div class="progress"><i id="mcProgBar"></i></div>
+    <details class="qpalette" id="mcPalette">
+      <summary>Bảng chọn câu <span class="qp-meta" id="mcPaletteMeta"></span></summary>
+      <div class="qp-legend"><span><span class="sw cur"></span>Đang làm</span><span><span class="sw answered"></span>Đã chọn</span><span><span class="sw done"></span>Đúng</span><span><span class="sw weak"></span>Sai</span></div>
+      <div class="navgrid" id="mcNavGrid"></div>
+    </details>
     <div class="panel" style="margin-top:12px">
       <div class="mc-q" id="mcQ"></div>
       <div class="mc-ref" id="mcRef"></div>
@@ -289,6 +327,7 @@ details.more summary{cursor:pointer;font-weight:700;color:var(--primary);padding
       <div class="mc-feedback" id="mcFeedback"></div>
       <div class="btnrow">
         <button class="btn" id="mcPrev">‹ Câu trước</button>
+        <button class="btn reset hidden" id="mcReset">↺ Làm lại câu này</button>
         <button class="btn primary" id="mcNext">Câu tiếp ›</button>
         <button class="btn accent hidden" id="mcSubmit">Nộp bài</button>
       </div>
@@ -316,7 +355,8 @@ details.more summary{cursor:pointer;font-weight:700;color:var(--primary);padding
 
   <!-- IV SETUP (shared proc/tech) -->
   <section class="view" id="view-iv-setup">
-    <div class="panel">
+    <div id="overviewIv"></div>
+    <div class="panel" style="margin-top:14px">
       <h2 id="ivSetupTitle">Vấn đáp</h2>
       <p class="sub" id="ivSetupSub"></p>
       <div id="ivScopeWrap">
@@ -333,7 +373,10 @@ details.more summary{cursor:pointer;font-weight:700;color:var(--primary);padding
         <button data-v="review" class="on">Ôn tập — theo thứ tự</button>
         <button data-v="exam">Thi thử — trộn câu + bấm giờ</button>
       </div>
-      <div class="btnrow"><button class="btn primary block" id="ivStart">Bắt đầu</button></div>
+      <div class="field-label" id="ivSetupGridLabel">Bảng chọn câu — bấm số câu để bắt đầu ngay tại câu đó</div>
+      <div class="navgrid" id="ivSetupGrid" style="margin-top:0"></div>
+      <p class="setup-grid-note" id="ivSetupGridNote"></p>
+      <div class="btnrow"><button class="btn primary block" id="ivStart">Bắt đầu từ câu đầu</button></div>
     </div>
   </section>
 
@@ -341,6 +384,11 @@ details.more summary{cursor:pointer;font-weight:700;color:var(--primary);padding
   <section class="view" id="view-iv-run">
     <div class="prog-text" id="ivProgText"></div>
     <div class="progress"><i id="ivProgBar"></i></div>
+    <details class="qpalette" id="ivPalette">
+      <summary>Bảng chọn câu <span class="qp-meta" id="ivPaletteMeta"></span></summary>
+      <div class="qp-legend"><span><span class="sw cur"></span>Đang làm</span><span><span class="sw answered"></span>Đã trả lời</span><span><span class="sw done"></span>Đã chấm ≥ 8</span><span><span class="sw weak"></span>Cần ôn &lt; 8</span></div>
+      <div class="navgrid" id="ivNavGridTop"></div>
+    </details>
     <div class="qhead" style="margin-top:12px">
       <span class="qno" id="ivQNo"></span><span class="lvl" id="ivQLevel"></span><span class="small" id="ivQRef"></span>
     </div>
@@ -361,10 +409,11 @@ details.more summary{cursor:pointer;font-weight:700;color:var(--primary);padding
     <div class="btnrow">
       <button class="btn" id="ivShowAnswer">Xem đáp án</button>
       <button class="btn accent" id="ivGrade">Máy chấm điểm</button>
+      <button class="btn reset hidden" id="ivReset">↺ Làm lại câu này</button>
     </div>
     <div id="checklistWrap" class="hidden" style="margin-top:14px">
       <div class="panel">
-        <div class="qscore"><span class="n" id="ivQScore">–</span><span class="sub" style="margin:0">/ 10 điểm câu này · tick vào ý để sửa tay (tick = đủ điểm ý đó)</span></div>
+        <div class="qscore"><span class="n" id="ivQScore">–</span><span class="sub" style="margin:0">/ 10 điểm câu này · tick vào ý để sửa tay (tick = đủ điểm ý đó)</span><button class="btn reset hidden" id="ivReset2" style="margin-left:auto">↺ Làm lại câu này</button></div>
         <div id="starWarn"></div>
         <div id="checklist"></div>
       </div>
@@ -374,6 +423,8 @@ details.more summary{cursor:pointer;font-weight:700;color:var(--primary);padding
       <button class="btn primary" id="ivNext">Câu tiếp ›</button>
       <button class="btn" id="ivFinish">Kết thúc &amp; tổng kết</button>
     </div>
+    <div class="navgrid-label" id="ivNavLabel">Bảng chọn câu</div>
+    <div class="qp-legend"><span><span class="sw cur"></span>Đang làm</span><span><span class="sw answered"></span>Đã trả lời</span><span><span class="sw done"></span>Đã chấm ≥ 8</span><span><span class="sw weak"></span>Cần ôn &lt; 8</span></div>
     <div class="navgrid" id="ivNavGrid"></div>
   </section>
 
@@ -397,6 +448,7 @@ details.more summary{cursor:pointer;font-weight:700;color:var(--primary);padding
 
   <!-- GROUPS — MODULE 4: PROCEDURE -->
   <section class="view" id="view-groups-proc">
+    <div id="overviewGroupsProc"></div>
     <h2 class="sec-title">Nhóm quy trình Procedure</h2>
     <p class="sub">Module 4 chỉ gồm phần Procedure. Mỗi nhóm: một quy trình trả lời chung dùng cho mọi câu trong nhóm, cộng thêm điểm riêng ở cuối từng câu.</p>
     <div id="groupsProc"></div>
@@ -407,6 +459,7 @@ details.more summary{cursor:pointer;font-weight:700;color:var(--primary);padding
 
   <!-- GROUPS — MODULE 5: TECHNICAL -->
   <section class="view" id="view-groups-tech">
+    <div id="overviewGroupsTech"></div>
     <h2 class="sec-title">Nhóm quy trình Technical</h2>
     <p class="sub">Module 5 chỉ gồm phần Technical. Mỗi nhóm: một quy trình trả lời chung dùng cho mọi câu trong nhóm, cộng thêm điểm riêng ở cuối từng câu.</p>
     <div id="groupsTech"></div>
@@ -9759,6 +9812,7 @@ function show(view){
   $("topTitle").textContent=TITLES[view]||"TC2";
   $("backBtn").classList.toggle("show",view!=="home");
   if(view!=="mc-run"&&view!=="iv-run")stopTimer();
+  updateOverviewHighlight();
   window.scrollTo(0,0);
 }
 $("backBtn").addEventListener("click",function(){
@@ -9780,6 +9834,72 @@ document.querySelectorAll("[data-goto]").forEach(function(el){
 function segWire(id,cb){var seg=$(id);seg.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;
   seg.querySelectorAll("button").forEach(function(x){x.classList.remove("on");});b.classList.add("on");if(cb)cb(b.getAttribute("data-v"));});}
 function segVal(id){var b=$(id).querySelector("button.on");return b?b.getAttribute("data-v"):null;}
+
+/* ---------- bảng tổng số câu (số liệu tính trực tiếp từ DATA) ---------- */
+function uniqueGroupQuestions(groups){
+  var seen={};
+  (groups||[]).forEach(function(g){(g.questions||[]).forEach(function(no){seen[no]=1;});});
+  return Object.keys(seen).length;
+}
+function overviewRows(){
+  var mcN=DATA.multichoice.length;
+  var procN=DATA.interview.procedure.length, extraN=DATA.interview.extra.length, techN=DATA.interview.technical.length;
+  var gProc=DATA.groups.procedure, gTech=DATA.groups.technical;
+  return {
+    total:mcN+procN+extraN+techN,
+    rows:[
+      {key:"mc",mod:"MODULE 1",name:"Trắc nghiệm Choose",sub:"Chọn 20 / 50 / toàn bộ "+mcN+" câu mỗi lượt",count:mcN},
+      {key:"proc",mod:"MODULE 2",name:"Vấn đáp Procedure",sub:procN+" câu Procedure + "+extraN+" câu bổ sung",count:procN+extraN},
+      {key:"tech",mod:"MODULE 3",name:"Vấn đáp Technical",sub:"Vấn đáp chat, máy tự chấm thang 10",count:techN},
+      {key:"groups-proc",mod:"MODULE 4",name:"Ôn theo nhóm — Procedure",sub:gProc.length+" nhóm · ôn lại câu Module 2 theo quy trình chung",count:uniqueGroupQuestions(gProc)},
+      {key:"groups-tech",mod:"MODULE 5",name:"Ôn theo nhóm — Technical",sub:gTech.length+" nhóm · ôn lại câu Module 3 theo quy trình chung",count:uniqueGroupQuestions(gTech)}
+    ]
+  };
+}
+function goOverview(key){
+  if(key==="mc")show("mc-setup");
+  else if(key==="proc")openIvSetup("procedure");
+  else if(key==="tech")openIvSetup("technical");
+  else if(key==="groups-proc"){renderGroupsProc();show("groups-proc");}
+  else if(key==="groups-tech"){renderGroupsTech();show("groups-tech");}
+}
+function renderOverviewInto(el){
+  if(!el)return;
+  var ov=overviewRows();
+  var h='<div class="overview"><div class="ov-head"><h2>Bảng tổng số câu</h2><span class="ov-total">Tổng ngân hàng: '+ov.total+' câu</span></div>';
+  ov.rows.forEach(function(r){
+    h+='<button class="ov-row" data-ov="'+r.key+'" aria-label="Mở '+esc(r.name)+', '+r.count+' câu">'
+      +'<span class="ov-mod">'+esc(r.mod)+'</span>'
+      +'<span><span class="ov-name">'+esc(r.name)+'</span><span class="ov-sub">'+esc(r.sub)+'</span></span>'
+      +'<span class="ov-count">'+r.count+'<small>câu</small></span>'
+      +'<span class="ov-chev" aria-hidden="true">›</span></button>';
+  });
+  h+='<div class="ov-foot">Bấm vào một phần để chuyển tới phần đó rồi chọn câu trong bảng số câu. Tổng '+ov.total+' câu = '
+    +DATA.multichoice.length+' trắc nghiệm + '+DATA.interview.procedure.length+' Procedure + '+DATA.interview.extra.length+' bổ sung + '
+    +DATA.interview.technical.length+' Technical; Module 4 và 5 ôn lại câu của Module 2 và 3 theo nhóm nên không cộng trùng vào tổng.</div></div>';
+  el.innerHTML=h;
+  el.querySelectorAll("[data-ov]").forEach(function(b){
+    b.addEventListener("click",function(){goOverview(b.getAttribute("data-ov"));});
+  });
+}
+function renderAllOverviews(){
+  ["overviewHome","overviewMc","overviewIv","overviewGroupsProc","overviewGroupsTech"].forEach(function(id){renderOverviewInto($(id));});
+}
+function updateOverviewHighlight(){
+  var key=null;
+  if(currentView==="mc-setup"||currentView==="mc-run"||currentView==="mc-result")key="mc";
+  else if(currentView==="groups-proc")key="groups-proc";
+  else if(currentView==="groups-tech")key="groups-tech";
+  else if(currentView==="iv-setup"||currentView==="iv-run"||currentView==="iv-summary"){
+    if(ivSession&&ivSession.fromGroups)key=typeof ivSession.fromGroups==="string"?ivSession.fromGroups:"groups-proc";
+    else key=(ivSession?ivSession.section:ivSetupSection)==="technical"?"tech":"proc";
+  }
+  document.querySelectorAll("[data-ov]").forEach(function(b){
+    var on=b.getAttribute("data-ov")===key;
+    b.classList.toggle("cur",on);
+    if(on)b.setAttribute("aria-current","true");else b.removeAttribute("aria-current");
+  });
+}
 
 /* ================================================================
    MODULE 1 — MULTICHOICE
@@ -9823,10 +9943,35 @@ function renderMc(){
     fb.classList.add("show",right?"good":"bad");
     fb.textContent=right?"Đúng rồi ✓":"Chưa đúng — đáp án anh chọn tô vàng, đáp án đúng tô xanh lá.";
   }
+  $("mcReset").classList.toggle("hidden",item.picked<0);
   $("mcPrev").disabled=mc.idx===0;
   $("mcNext").textContent=mc.idx===total-1?"Câu cuối":"Câu tiếp ›";
   $("mcSubmit").classList.toggle("hidden",!(mc.mode==="exam"&&mc.idx===total-1));
   if(mc.mode==="exam"){$("mcNext").disabled=mc.idx===total-1;}
+  renderMcNav();
+}
+function renderMcNav(){
+  var g=$("mcNavGrid");if(!g)return;
+  var total=mc.list.length,answered=0;
+  g.innerHTML="";
+  mc.list.forEach(function(it,i){
+    var b=document.createElement("button");
+    b.textContent=(i+1<10?"0":"")+(i+1);
+    var state="chưa chọn";
+    if(it.picked>=0){answered++;b.classList.add("answered");state="đã chọn";}
+    if(it.locked){
+      var right=it.picked>=0&&it.opts[it.picked].correct;
+      b.classList.add(right?"done":"weak");state=right?"đúng":"sai";
+    }
+    if(i===mc.idx){b.classList.add("cur");state="đang làm, "+state;}
+    b.setAttribute("aria-label","Câu "+(i+1)+" / "+total+", "+state);
+    if(i===mc.idx)b.setAttribute("aria-current","true");
+    b.addEventListener("click",function(){
+      mc.idx=i;$("mcPalette").open=false;renderMc();window.scrollTo(0,0);
+    });
+    g.appendChild(b);
+  });
+  $("mcPaletteMeta").textContent="· "+total+" câu · đang câu "+(mc.idx+1)+" · đã chọn "+answered+"/"+total+" — bấm để mở, chọn số câu";
 }
 function pickMc(i){
   var item=mc.list[mc.idx];
@@ -9834,6 +9979,15 @@ function pickMc(i){
   else item.picked=i;
   renderMc();
 }
+/* Reset đúng câu hiện tại: xóa lựa chọn + khóa/màu đúng-sai, câu về chưa trả lời.
+   Điểm và số câu đã chọn tính lại từ mc.list nên không bị tính trùng;
+   thứ tự đáp án đã trộn, timer và các câu khác giữ nguyên. */
+$("mcReset").addEventListener("click",function(){
+  var item=mc.list[mc.idx];
+  if(!item||item.picked<0)return;
+  item.picked=-1;item.locked=false;
+  renderMc();
+});
 $("mcPrev").addEventListener("click",function(){if(mc.idx>0){mc.idx--;renderMc();}});
 $("mcNext").addEventListener("click",function(){
   if(mc.idx<mc.list.length-1){mc.idx++;renderMc();}
@@ -9964,6 +10118,34 @@ function qScore(idx){
   });
   return Math.round(total*2)/2;
 }
+/* Reset đúng câu hiện tại (Module 2/3 và luyện từ Module 4/5):
+   hiện nút khi câu đã có nội dung gõ/nói/chụp, đã xem đáp án hoặc đã máy chấm.
+   Bấm một chạm: thay trạng thái câu này bằng trạng thái mới tinh — xóa đoạn
+   chat, ảnh bài viết tay, kết quả máy chấm, tick tay, cảnh báo ★ và điểm của
+   câu; các câu khác, thứ tự câu và timer giữ nguyên. */
+function ivQuestionHasContent(){
+  if(!ivSession)return false;
+  var st=curState();
+  return !!(st.segments.length||(st.photos&&st.photos.length)||st.graded||st.revealed
+    ||Object.keys(st.manual||{}).length||$("chatInput").value.trim());
+}
+function updateIvResetBtn(){
+  var showBtn=ivQuestionHasContent();
+  $("ivReset").classList.toggle("hidden",!showBtn);
+  $("ivReset2").classList.toggle("hidden",!showBtn);
+}
+function resetIvQuestion(){
+  if(!ivSession||!ivQuestionHasContent())return;
+  stopRec();
+  curState().discarded=true; /* OCR đang chạy dở của ảnh cũ không đổ chữ lại nữa */
+  ivSession.states[ivSession.idx]={segments:[],photos:[],graded:null,manual:{},revealed:false};
+  $("chatInput").value="";$("chatInput").style.height="auto";
+  setOcrNote("");$("micNote").classList.remove("show");
+  renderIvQuestion();
+  $("chatBox").scrollIntoView({behavior:"smooth",block:"start"});
+}
+$("ivReset").addEventListener("click",resetIvQuestion);
+$("ivReset2").addEventListener("click",resetIvQuestion);
 function renderIvQuestion(){
   var q=curQ(),st=curState(),total=ivSession.questions.length;
   $("ivProgText").textContent=ivSession.title+" · Câu "+(ivSession.idx+1)+" / "+total+(ivSession.mode==="exam"?" · Thi thử":" · Ôn tập");
@@ -10003,12 +10185,14 @@ function renderIvQuestion(){
   }
   renderChecklist();
   renderIvNav();
+  updateIvResetBtn();
   $("ivPrev").disabled=ivSession.idx===0;
   $("ivNext").textContent=ivSession.idx===total-1?"Câu cuối":"Câu tiếp ›";
 }
 function renderChecklist(){
   var q=curQ(),st=curState();
   var showList=st.graded||st.revealed;
+  updateIvResetBtn();
   $("checklistWrap").classList.toggle("hidden",!showList);
   if(!showList)return;
   var box=$("checklist");box.innerHTML="";
@@ -10051,7 +10235,7 @@ function renderIvNav(){
 }
 $("sendBtn").addEventListener("click",sendSegment);
 $("chatInput").addEventListener("keydown",function(e){if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendSegment();}});
-$("chatInput").addEventListener("input",function(){this.style.height="auto";this.style.height=Math.min(this.scrollHeight,110)+"px";});
+$("chatInput").addEventListener("input",function(){this.style.height="auto";this.style.height=Math.min(this.scrollHeight,110)+"px";updateIvResetBtn();});
 function sendSegment(){
   var v=$("chatInput").value.trim();if(!v)return;
   var st=curState();st.segments.push(v);st.graded=null;
@@ -10190,6 +10374,10 @@ function processPhoto(file){
       }});
     });
   }).then(function(result){
+    if(st.discarded){
+      setOcrNote("Đã làm lại câu này nên chữ đọc từ ảnh cũ đã được bỏ.","warn");
+      done();return;
+    }
     var text=cleanOcrText(result&&result.data?result.data.text:"");
     if(!text){
       setOcrNote("Máy chưa đọc ra chữ trong ảnh này. Ảnh vẫn được giữ trong khung chat — anh chụp lại thẳng mặt giấy, đủ sáng hơn, hoặc gõ bổ sung vào ô trả lời.","warn");
@@ -10366,6 +10554,7 @@ function buildChainList(container,focusSection){
     container.appendChild(card);
   });
 }
+renderAllOverviews();
 $("cntMc").textContent=DATA.multichoice.length;
 </script>
 </body>
